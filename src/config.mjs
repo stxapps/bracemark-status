@@ -6,7 +6,7 @@
 // are user-facing copy, held to the monorepo's docs/brand-assets.md: second
 // person, present tense, contractions with ’, the serial comma, and about what
 // the part DOES, never how reliable we mean it to be. The two Workers carry the
-// names that file fixes for them — "our API" with its gloss, and "link-preview
+// names that file fixes for them — "our API" with its gloss, and "link-extraction
 // service" in full — so this page and /privacy name them the same way.
 export const SERVICES = [
   {
@@ -41,14 +41,16 @@ export const SERVICES = [
   },
   {
     id: 'extractor',
-    name: 'Link-preview service',
-    subject: 'The link-preview service',
+    name: 'Link-extraction service',
+    subject: 'The link-extraction service',
     host: 'extractor.bracemark.com',
     url: 'https://extractor.bracemark.com/health',
     expect: 'health',
-    // Only the web app calls it, and only with its Server previews setting on —
-    // the browser extension and the mobile app fetch previews themselves.
-    description: 'Fills in a link’s title and preview image in the web app, when Server previews is on.',
+    // Only the web app calls it, and only with one of its two opt-ins on — Server
+    // previews or Server read mode; the browser extension and the mobile app fetch
+    // pages themselves.
+    description:
+      'Fills in a link’s title and preview image in the web app when Server previews is on, and keeps a read-mode copy of a link when Server read mode is on and you ask for one.',
   },
 ];
 

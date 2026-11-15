@@ -14,7 +14,7 @@ servers.
   `default-src 'none'` plus `'self'` enforces this in the browser, and a test
   checks the generated HTML.
 
-Our servers run on Cloudflare (the API and the link-preview service) and AWS
+Our servers run on Cloudflare (the API and the link-extraction service) and AWS
 (the marketing site and the web app). GitHub and Google are neither, so the
 checks, what starts them, and the page don't go down with what they watch.
 
@@ -165,7 +165,7 @@ Write in the same voice as the rest of Bracemark (`docs/brand-assets.md`,
 _the voice_, in the monorepo): say what is happening, in plain words and the
 present tense, with contractions and the ’ apostrophe. "We" owns the problem.
 Don't reassure. Call the two Workers by the names that file fixes for them:
-"our API" (the service behind sign-in, sync, and billing) and "the link-preview
+"our API" (the service behind sign-in, sync, and billing) and "the link-extraction
 service".
 
 ## Local
