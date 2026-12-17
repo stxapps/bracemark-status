@@ -42,7 +42,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.redeploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -82,11 +82,29 @@ jobs:
         with:
           path: dist
 
+      # The deploy looks the artifact up once, right after the upload, and GitHub
+      # sometimes doesn't list it yet ("No artifacts named "github-pages" were
+      # found"). By 2026-12-17 about 1 run in 12 had failed, and each of the 19
+      # looked at had failed here. A failed run is the outage alert, so the first
+      # miss doesn't fail the run: wait, then try once more. Keep the two pins the
+      # same.
       - id: deploy
+        continue-on-error: true
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
+      - name: Wait before deploying again
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 20
+
+      - id: redeploy
+        name: Deploy again
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      # Runs even when both deploys failed: that is when the page can't show the
+      # outage, so the email has to say it.
       - name: Fail if a service just went down
-        if: steps.check.outputs.went-down == 'true'
+        if: ${{ !cancelled() && steps.check.outputs.went-down == 'true' }}
         env:
           MESSAGE: ${{ steps.check.outputs.message }}
         run: |

@@ -103,6 +103,11 @@ first, so most outage emails go to `stxapps`. Both accounts need email for
 failed Actions runs turned on in their notification settings, and editing the
 cron line moves the scheduled-run email to whoever edits it.
 
+A run also fails when two deploys in a row fail. One miss is
+common and isn't an alert: GitHub sometimes doesn't list the artifact a second
+after it was uploaded, so the workflow waits 20 seconds and deploys again. An
+outage still fails the run, with its own message, when neither deploy works.
+
 **The watchdog.** Cloud Scheduler doesn't email us when it stops, and a dead
 trigger looks fine: the page still updates a few times a day through the
 fallback. So the last step of each scheduled run counts the dispatched runs
